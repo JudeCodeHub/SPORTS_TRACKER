@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -11,6 +13,8 @@ const buttonVariants = cva(
         default: "bg-primary text-primary-foreground hover:opacity-90",
         secondary: "bg-secondary text-secondary-foreground hover:opacity-90",
         outline: "border border-border bg-transparent hover:bg-secondary",
+        ghost: "bg-transparent hover:bg-secondary",
+        link: "bg-transparent underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2",
