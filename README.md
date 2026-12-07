@@ -34,8 +34,9 @@ docker compose up -d
 pnpm dev
 ```
 
-This starts the API on `http://localhost:3000` and the web app on `http://localhost:5173`
-(which proxies `/api` requests to the API, so the browser only talks to one origin).
+This starts the web app on `http://localhost:3000` and the API on `http://localhost:4000`.
+Next.js rewrites `/api/*` requests to the API, so the browser only talks to one origin and
+the session cookie stays first-party.
 
 ## Other commands
 
@@ -51,12 +52,15 @@ pnpm format      # format with Prettier
 ```
 sports-tracker/
 ├── apps/
-│   ├── web/                 Vite + React frontend
+│   ├── web/                 Next.js frontend (App Router), frontend only
 │   │   └── src/
-│   │       ├── pages/       landing, sign-in, onboarding, dashboard
+│   │       ├── app/
+│   │       │   ├── (marketing)/page.tsx   landing
+│   │       │   ├── (auth)/sign-in/        sign-in
+│   │       │   └── (app)/                 onboarding, dashboard
 │   │       ├── components/
 │   │       ├── lib/         api client, auth client
-│   │       └── routes/      router + guards
+│   │       └── proxy.ts     route guards (middleware)
 │   └── api/                 NestJS backend
 │       ├── src/
 │       │   ├── auth/
