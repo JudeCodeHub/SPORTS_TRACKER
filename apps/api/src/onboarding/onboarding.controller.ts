@@ -1,38 +1,47 @@
-import { Controller, Get, Inject, NotFoundException, Post, Req, UseGuards } from "@nestjs/common";
-import { ConfigService } from "@nestjs/config";
-import { eq } from "drizzle-orm";
-import type { NodePgDatabase } from "drizzle-orm/node-postgres";
-import { DRIZZLE } from "../db/db.module";
-import * as schema from "../db/schema";
-import type { Env } from "../config/env.validation";
+import { Body, Controller, Get, Param, Post, Put, Req, UseGuards } from "@nestjs/common";
+import { favouritesSchema, followsSchema, sportsSelectionSchema } from "@sports-tracker/shared";
 import { SessionGuard, type AuthenticatedRequest } from "../auth/session.guard";
+import { ZodValidationPipe } from "../common/zod-validation.pipe";
+import { OnboardingService } from "./onboarding.service";
 
 @Controller("onboarding")
 @UseGuards(SessionGuard)
 export class OnboardingController {
-  constructor(
-    @Inject(DRIZZLE) private readonly db: NodePgDatabase<typeof schema>,
-    private readonly config: ConfigService<Env, true>,
-  ) {}
+  constructor(private readonly onboardingService: OnboardingService) {}
 
   @Get()
-  getOnboarding() {
-    return { status: "not-implemented" };
+  getOnboarding(@Req() req: AuthenticatedRequest) {
+    return this.onboardingService.getState(req.user.id);
   }
 
-  // Dev-only: lets the onboarding/route guards be exercised end to end before the
-  // real onboarding flow exists. Unreachable in production (404).
-  @Post("dev-complete")
-  async devComplete(@Req() req: AuthenticatedRequest) {
-    if (this.config.get("NODE_ENV", { infer: true }) === "production") {
-      throw new NotFoundException();
-    }
+  @Put("sports")
+  setSports(
+    @Req() req: AuthenticatedRequest,
+    @Body(new ZodValidationPipe(sportsSelectionSchema)) body: { sportIds: string[] },
+  ) {
+    return this.onboardingService.setSports(req.user.id, body.sportIds);
+  }
 
-    await this.db
-      .update(schema.user)
-      .set({ onboardingCompletedAt: new Date() })
-      .where(eq(schema.user.id, req.user.id));
+  @Put(":sport/favourites")
+  setFavourites(
+    @Req() req: AuthenticatedRequest,
+    @Param("sport") sport: string,
+    @Body(new ZodValidationPipe(favouritesSchema)) body: { clubId: number; nationalTeamId: number },
+  ) {
+    return this.onboardingService.setFavourites(req.user.id, sport, body);
+  }
 
-    return { onboardingCompletedAt: new Date().toISOString() };
+  @Put(":sport/follows")
+  setFollows(
+    @Req() req: AuthenticatedRequest,
+    @Param("sport") sport: string,
+    @Body(new ZodValidationPipe(followsSchema)) body: { teamIds: number[] },
+  ) {
+    return this.onboardingService.setFollows(req.user.id, sport, body);
+  }
+
+  @Post("complete")
+  complete(@Req() req: AuthenticatedRequest) {
+    return this.onboardingService.complete(req.user.id);
   }
 }
