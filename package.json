@@ -1,0 +1,23 @@
+{
+  "name": "sports-tracker",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "dev": "pnpm --filter @sports-tracker/shared build && pnpm --parallel --filter \"./apps/**\" dev",
+    "build": "pnpm --recursive build",
+    "lint": "eslint .",
+    "typecheck": "pnpm --recursive typecheck",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}
