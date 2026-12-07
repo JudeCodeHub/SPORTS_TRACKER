@@ -5,10 +5,15 @@
   "scripts": {
     "dev": "nest start --watch",
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.scripts.json --noEmit",
     "start": "node dist/main.js",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "db:reset": "tsx scripts/db-reset.ts",
+    "db:studio": "drizzle-kit studio",
+    "db:seed:sports": "tsx scripts/seed-sports.ts",
+    "db:seed:teams": "tsx scripts/seed-teams.ts",
+    "db:seed": "pnpm run db:seed:sports && pnpm run db:seed:teams"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.12",
@@ -17,6 +22,8 @@
     "@nestjs/platform-express": "^11.2.12",
     "@sports-tracker/shared": "workspace:*",
     "@swc/helpers": "^0.5.24",
+    "better-auth": "^1.7.29",
+    "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
@@ -24,12 +31,14 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@better-auth/cli": "^1.4.21",
     "@nestjs/cli": "^11.0.24",
     "@swc/cli": "^0.8.2",
     "@swc/core": "^1.16.30",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }
 }

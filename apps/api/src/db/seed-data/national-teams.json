@@ -1,0 +1,1268 @@
+[
+  {
+    "fifaCode": "ALB",
+    "name": "Albania",
+    "iso2": "al",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "AND",
+    "name": "Andorra",
+    "iso2": "ad",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "ARM",
+    "name": "Armenia",
+    "iso2": "am",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "AUT",
+    "name": "Austria",
+    "iso2": "at",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "AZE",
+    "name": "Azerbaijan",
+    "iso2": "az",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "BLR",
+    "name": "Belarus",
+    "iso2": "by",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "BEL",
+    "name": "Belgium",
+    "iso2": "be",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "BIH",
+    "name": "Bosnia and Herzegovina",
+    "iso2": "ba",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "BUL",
+    "name": "Bulgaria",
+    "iso2": "bg",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "CRO",
+    "name": "Croatia",
+    "iso2": "hr",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "CYP",
+    "name": "Cyprus",
+    "iso2": "cy",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "CZE",
+    "name": "Czech Republic",
+    "iso2": "cz",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "DEN",
+    "name": "Denmark",
+    "iso2": "dk",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "ENG",
+    "name": "England",
+    "iso2": "gb-eng",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "EST",
+    "name": "Estonia",
+    "iso2": "ee",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "FRO",
+    "name": "Faroe Islands",
+    "iso2": "fo",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "FIN",
+    "name": "Finland",
+    "iso2": "fi",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "FRA",
+    "name": "France",
+    "iso2": "fr",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "GEO",
+    "name": "Georgia",
+    "iso2": "ge",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "GER",
+    "name": "Germany",
+    "iso2": "de",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "GIB",
+    "name": "Gibraltar",
+    "iso2": "gi",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "GRE",
+    "name": "Greece",
+    "iso2": "gr",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "HUN",
+    "name": "Hungary",
+    "iso2": "hu",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "ISL",
+    "name": "Iceland",
+    "iso2": "is",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "ISR",
+    "name": "Israel",
+    "iso2": "il",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "ITA",
+    "name": "Italy",
+    "iso2": "it",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "KAZ",
+    "name": "Kazakhstan",
+    "iso2": "kz",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "KOS",
+    "name": "Kosovo",
+    "iso2": "xk",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "LVA",
+    "name": "Latvia",
+    "iso2": "lv",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "LIE",
+    "name": "Liechtenstein",
+    "iso2": "li",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "LTU",
+    "name": "Lithuania",
+    "iso2": "lt",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "LUX",
+    "name": "Luxembourg",
+    "iso2": "lu",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "MLT",
+    "name": "Malta",
+    "iso2": "mt",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "MDA",
+    "name": "Moldova",
+    "iso2": "md",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "MNE",
+    "name": "Montenegro",
+    "iso2": "me",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "NED",
+    "name": "Netherlands",
+    "iso2": "nl",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "MKD",
+    "name": "North Macedonia",
+    "iso2": "mk",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "NIR",
+    "name": "Northern Ireland",
+    "iso2": "gb-nir",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "NOR",
+    "name": "Norway",
+    "iso2": "no",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "POL",
+    "name": "Poland",
+    "iso2": "pl",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "POR",
+    "name": "Portugal",
+    "iso2": "pt",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "IRL",
+    "name": "Republic of Ireland",
+    "iso2": "ie",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "ROU",
+    "name": "Romania",
+    "iso2": "ro",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "RUS",
+    "name": "Russia",
+    "iso2": "ru",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "SMR",
+    "name": "San Marino",
+    "iso2": "sm",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "SCO",
+    "name": "Scotland",
+    "iso2": "gb-sct",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "SRB",
+    "name": "Serbia",
+    "iso2": "rs",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "SVK",
+    "name": "Slovakia",
+    "iso2": "sk",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "SVN",
+    "name": "Slovenia",
+    "iso2": "si",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "ESP",
+    "name": "Spain",
+    "iso2": "es",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "SWE",
+    "name": "Sweden",
+    "iso2": "se",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "SUI",
+    "name": "Switzerland",
+    "iso2": "ch",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "TUR",
+    "name": "Turkey",
+    "iso2": "tr",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "UKR",
+    "name": "Ukraine",
+    "iso2": "ua",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "WAL",
+    "name": "Wales",
+    "iso2": "gb-wls",
+    "confederation": "UEFA"
+  },
+  {
+    "fifaCode": "ARG",
+    "name": "Argentina",
+    "iso2": "ar",
+    "confederation": "CONMEBOL"
+  },
+  {
+    "fifaCode": "BOL",
+    "name": "Bolivia",
+    "iso2": "bo",
+    "confederation": "CONMEBOL"
+  },
+  {
+    "fifaCode": "BRA",
+    "name": "Brazil",
+    "iso2": "br",
+    "confederation": "CONMEBOL"
+  },
+  {
+    "fifaCode": "CHI",
+    "name": "Chile",
+    "iso2": "cl",
+    "confederation": "CONMEBOL"
+  },
+  {
+    "fifaCode": "COL",
+    "name": "Colombia",
+    "iso2": "co",
+    "confederation": "CONMEBOL"
+  },
+  {
+    "fifaCode": "ECU",
+    "name": "Ecuador",
+    "iso2": "ec",
+    "confederation": "CONMEBOL"
+  },
+  {
+    "fifaCode": "PAR",
+    "name": "Paraguay",
+    "iso2": "py",
+    "confederation": "CONMEBOL"
+  },
+  {
+    "fifaCode": "PER",
+    "name": "Peru",
+    "iso2": "pe",
+    "confederation": "CONMEBOL"
+  },
+  {
+    "fifaCode": "URU",
+    "name": "Uruguay",
+    "iso2": "uy",
+    "confederation": "CONMEBOL"
+  },
+  {
+    "fifaCode": "VEN",
+    "name": "Venezuela",
+    "iso2": "ve",
+    "confederation": "CONMEBOL"
+  },
+  {
+    "fifaCode": "AIA",
+    "name": "Anguilla",
+    "iso2": "ai",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "ATG",
+    "name": "Antigua and Barbuda",
+    "iso2": "ag",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "ARU",
+    "name": "Aruba",
+    "iso2": "aw",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "BAH",
+    "name": "Bahamas",
+    "iso2": "bs",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "BRB",
+    "name": "Barbados",
+    "iso2": "bb",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "BLZ",
+    "name": "Belize",
+    "iso2": "bz",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "BER",
+    "name": "Bermuda",
+    "iso2": "bm",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "VGB",
+    "name": "British Virgin Islands",
+    "iso2": "vg",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "CAN",
+    "name": "Canada",
+    "iso2": "ca",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "CAY",
+    "name": "Cayman Islands",
+    "iso2": "ky",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "CRC",
+    "name": "Costa Rica",
+    "iso2": "cr",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "CUB",
+    "name": "Cuba",
+    "iso2": "cu",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "CUW",
+    "name": "Curaçao",
+    "iso2": "cw",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "DMA",
+    "name": "Dominica",
+    "iso2": "dm",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "DOM",
+    "name": "Dominican Republic",
+    "iso2": "do",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "SLV",
+    "name": "El Salvador",
+    "iso2": "sv",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "GRN",
+    "name": "Grenada",
+    "iso2": "gd",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "GUA",
+    "name": "Guatemala",
+    "iso2": "gt",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "GUY",
+    "name": "Guyana",
+    "iso2": "gy",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "HAI",
+    "name": "Haiti",
+    "iso2": "ht",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "HON",
+    "name": "Honduras",
+    "iso2": "hn",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "JAM",
+    "name": "Jamaica",
+    "iso2": "jm",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "MEX",
+    "name": "Mexico",
+    "iso2": "mx",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "MSR",
+    "name": "Montserrat",
+    "iso2": "ms",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "NCA",
+    "name": "Nicaragua",
+    "iso2": "ni",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "PAN",
+    "name": "Panama",
+    "iso2": "pa",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "PUR",
+    "name": "Puerto Rico",
+    "iso2": "pr",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "SKN",
+    "name": "Saint Kitts and Nevis",
+    "iso2": "kn",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "LCA",
+    "name": "Saint Lucia",
+    "iso2": "lc",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "VIN",
+    "name": "Saint Vincent and the Grenadines",
+    "iso2": "vc",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "SUR",
+    "name": "Suriname",
+    "iso2": "sr",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "TRI",
+    "name": "Trinidad and Tobago",
+    "iso2": "tt",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "TCA",
+    "name": "Turks and Caicos Islands",
+    "iso2": "tc",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "VIR",
+    "name": "U.S. Virgin Islands",
+    "iso2": "vi",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "USA",
+    "name": "United States",
+    "iso2": "us",
+    "confederation": "CONCACAF"
+  },
+  {
+    "fifaCode": "ALG",
+    "name": "Algeria",
+    "iso2": "dz",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "ANG",
+    "name": "Angola",
+    "iso2": "ao",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "BEN",
+    "name": "Benin",
+    "iso2": "bj",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "BOT",
+    "name": "Botswana",
+    "iso2": "bw",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "BFA",
+    "name": "Burkina Faso",
+    "iso2": "bf",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "BDI",
+    "name": "Burundi",
+    "iso2": "bi",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "CMR",
+    "name": "Cameroon",
+    "iso2": "cm",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "CPV",
+    "name": "Cape Verde",
+    "iso2": "cv",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "CTA",
+    "name": "Central African Republic",
+    "iso2": "cf",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "CHA",
+    "name": "Chad",
+    "iso2": "td",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "COM",
+    "name": "Comoros",
+    "iso2": "km",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "CGO",
+    "name": "Congo",
+    "iso2": "cg",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "COD",
+    "name": "DR Congo",
+    "iso2": "cd",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "DJI",
+    "name": "Djibouti",
+    "iso2": "dj",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "EGY",
+    "name": "Egypt",
+    "iso2": "eg",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "EQG",
+    "name": "Equatorial Guinea",
+    "iso2": "gq",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "ERI",
+    "name": "Eritrea",
+    "iso2": "er",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "SWZ",
+    "name": "Eswatini",
+    "iso2": "sz",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "ETH",
+    "name": "Ethiopia",
+    "iso2": "et",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "GAB",
+    "name": "Gabon",
+    "iso2": "ga",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "GAM",
+    "name": "Gambia",
+    "iso2": "gm",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "GHA",
+    "name": "Ghana",
+    "iso2": "gh",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "GUI",
+    "name": "Guinea",
+    "iso2": "gn",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "GNB",
+    "name": "Guinea-Bissau",
+    "iso2": "gw",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "CIV",
+    "name": "Ivory Coast",
+    "iso2": "ci",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "KEN",
+    "name": "Kenya",
+    "iso2": "ke",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "LES",
+    "name": "Lesotho",
+    "iso2": "ls",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "LBR",
+    "name": "Liberia",
+    "iso2": "lr",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "LBY",
+    "name": "Libya",
+    "iso2": "ly",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "MAD",
+    "name": "Madagascar",
+    "iso2": "mg",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "MWI",
+    "name": "Malawi",
+    "iso2": "mw",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "MLI",
+    "name": "Mali",
+    "iso2": "ml",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "MTN",
+    "name": "Mauritania",
+    "iso2": "mr",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "MRI",
+    "name": "Mauritius",
+    "iso2": "mu",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "MAR",
+    "name": "Morocco",
+    "iso2": "ma",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "MOZ",
+    "name": "Mozambique",
+    "iso2": "mz",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "NAM",
+    "name": "Namibia",
+    "iso2": "na",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "NIG",
+    "name": "Niger",
+    "iso2": "ne",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "NGA",
+    "name": "Nigeria",
+    "iso2": "ng",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "RWA",
+    "name": "Rwanda",
+    "iso2": "rw",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "SEN",
+    "name": "Senegal",
+    "iso2": "sn",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "SEY",
+    "name": "Seychelles",
+    "iso2": "sc",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "SLE",
+    "name": "Sierra Leone",
+    "iso2": "sl",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "SOM",
+    "name": "Somalia",
+    "iso2": "so",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "RSA",
+    "name": "South Africa",
+    "iso2": "za",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "SSD",
+    "name": "South Sudan",
+    "iso2": "ss",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "SDN",
+    "name": "Sudan",
+    "iso2": "sd",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "STP",
+    "name": "São Tomé and Príncipe",
+    "iso2": "st",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "TAN",
+    "name": "Tanzania",
+    "iso2": "tz",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "TOG",
+    "name": "Togo",
+    "iso2": "tg",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "TUN",
+    "name": "Tunisia",
+    "iso2": "tn",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "UGA",
+    "name": "Uganda",
+    "iso2": "ug",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "ZAM",
+    "name": "Zambia",
+    "iso2": "zm",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "ZIM",
+    "name": "Zimbabwe",
+    "iso2": "zw",
+    "confederation": "CAF"
+  },
+  {
+    "fifaCode": "AFG",
+    "name": "Afghanistan",
+    "iso2": "af",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "AUS",
+    "name": "Australia",
+    "iso2": "au",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "BHR",
+    "name": "Bahrain",
+    "iso2": "bh",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "BAN",
+    "name": "Bangladesh",
+    "iso2": "bd",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "BHU",
+    "name": "Bhutan",
+    "iso2": "bt",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "BRU",
+    "name": "Brunei",
+    "iso2": "bn",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "CAM",
+    "name": "Cambodia",
+    "iso2": "kh",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "CHN",
+    "name": "China",
+    "iso2": "cn",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "TPE",
+    "name": "Chinese Taipei",
+    "iso2": "tw",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "GUM",
+    "name": "Guam",
+    "iso2": "gu",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "HKG",
+    "name": "Hong Kong",
+    "iso2": "hk",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "IND",
+    "name": "India",
+    "iso2": "in",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "IDN",
+    "name": "Indonesia",
+    "iso2": "id",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "IRN",
+    "name": "Iran",
+    "iso2": "ir",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "IRQ",
+    "name": "Iraq",
+    "iso2": "iq",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "JPN",
+    "name": "Japan",
+    "iso2": "jp",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "JOR",
+    "name": "Jordan",
+    "iso2": "jo",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "KUW",
+    "name": "Kuwait",
+    "iso2": "kw",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "KGZ",
+    "name": "Kyrgyzstan",
+    "iso2": "kg",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "LAO",
+    "name": "Laos",
+    "iso2": "la",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "LBN",
+    "name": "Lebanon",
+    "iso2": "lb",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "MAC",
+    "name": "Macau",
+    "iso2": "mo",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "MAS",
+    "name": "Malaysia",
+    "iso2": "my",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "MDV",
+    "name": "Maldives",
+    "iso2": "mv",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "MNG",
+    "name": "Mongolia",
+    "iso2": "mn",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "MYA",
+    "name": "Myanmar",
+    "iso2": "mm",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "NEP",
+    "name": "Nepal",
+    "iso2": "np",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "PRK",
+    "name": "North Korea",
+    "iso2": "kp",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "OMA",
+    "name": "Oman",
+    "iso2": "om",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "PAK",
+    "name": "Pakistan",
+    "iso2": "pk",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "PLE",
+    "name": "Palestine",
+    "iso2": "ps",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "PHI",
+    "name": "Philippines",
+    "iso2": "ph",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "QAT",
+    "name": "Qatar",
+    "iso2": "qa",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "KSA",
+    "name": "Saudi Arabia",
+    "iso2": "sa",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "SGP",
+    "name": "Singapore",
+    "iso2": "sg",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "KOR",
+    "name": "South Korea",
+    "iso2": "kr",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "SRI",
+    "name": "Sri Lanka",
+    "iso2": "lk",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "SYR",
+    "name": "Syria",
+    "iso2": "sy",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "TJK",
+    "name": "Tajikistan",
+    "iso2": "tj",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "THA",
+    "name": "Thailand",
+    "iso2": "th",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "TLS",
+    "name": "Timor-Leste",
+    "iso2": "tl",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "TKM",
+    "name": "Turkmenistan",
+    "iso2": "tm",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "UAE",
+    "name": "United Arab Emirates",
+    "iso2": "ae",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "UZB",
+    "name": "Uzbekistan",
+    "iso2": "uz",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "VIE",
+    "name": "Vietnam",
+    "iso2": "vn",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "YEM",
+    "name": "Yemen",
+    "iso2": "ye",
+    "confederation": "AFC"
+  },
+  {
+    "fifaCode": "ASA",
+    "name": "American Samoa",
+    "iso2": "as",
+    "confederation": "OFC"
+  },
+  {
+    "fifaCode": "COK",
+    "name": "Cook Islands",
+    "iso2": "ck",
+    "confederation": "OFC"
+  },
+  {
+    "fifaCode": "FIJ",
+    "name": "Fiji",
+    "iso2": "fj",
+    "confederation": "OFC"
+  },
+  {
+    "fifaCode": "NCL",
+    "name": "New Caledonia",
+    "iso2": "nc",
+    "confederation": "OFC"
+  },
+  {
+    "fifaCode": "NZL",
+    "name": "New Zealand",
+    "iso2": "nz",
+    "confederation": "OFC"
+  },
+  {
+    "fifaCode": "PNG",
+    "name": "Papua New Guinea",
+    "iso2": "pg",
+    "confederation": "OFC"
+  },
+  {
+    "fifaCode": "SAM",
+    "name": "Samoa",
+    "iso2": "ws",
+    "confederation": "OFC"
+  },
+  {
+    "fifaCode": "SOL",
+    "name": "Solomon Islands",
+    "iso2": "sb",
+    "confederation": "OFC"
+  },
+  {
+    "fifaCode": "TAH",
+    "name": "Tahiti",
+    "iso2": "pf",
+    "confederation": "OFC"
+  },
+  {
+    "fifaCode": "TGA",
+    "name": "Tonga",
+    "iso2": "to",
+    "confederation": "OFC"
+  },
+  {
+    "fifaCode": "VAN",
+    "name": "Vanuatu",
+    "iso2": "vu",
+    "confederation": "OFC"
+  }
+]

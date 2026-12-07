@@ -1,9 +1,7 @@
 # Sports Tracker
 
 An all-in-one web app for following schedules across football, cricket, F1, MotoGP, tennis,
-badminton and basketball, with reminders on the phone. Phase 1 covers the landing page,
-authentication, football onboarding and a dashboard placeholder — see
-[docs/PRD-phase-1.md](./docs/PRD-phase-1.md) for the full spec.
+badminton and basketball
 
 ## Prerequisites
 

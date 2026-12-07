@@ -2,7 +2,9 @@ packages:
   - "apps/*"
   - "packages/*"
 allowBuilds:
+  "@prisma/client": false
   "@swc/core": true
+  better-sqlite3: false
   esbuild: true
 minimumReleaseAgeExclude:
   - "@radix-ui/react-slot@1.5.2"
