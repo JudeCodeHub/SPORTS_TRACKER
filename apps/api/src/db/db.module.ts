@@ -12,10 +12,7 @@ export const DRIZZLE = Symbol("DRIZZLE");
       provide: DRIZZLE,
       inject: [ConfigService],
       useFactory: (config: ConfigService) => {
-        const databaseUrl = config.get<string>("DATABASE_URL");
-        if (!databaseUrl) {
-          return null;
-        }
+        const databaseUrl = config.getOrThrow<string>("DATABASE_URL");
         return drizzle(new Pool({ connectionString: databaseUrl }), { schema });
       },
     },
