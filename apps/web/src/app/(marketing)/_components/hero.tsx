@@ -19,13 +19,17 @@ export function Hero() {
             "radial-gradient(ellipse 820px 460px at 50% 50%, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 100%)",
         }}
       />
+      <div
+        className="absolute inset-x-0 bottom-0 h-44"
+        style={{ background: "linear-gradient(to bottom, transparent, var(--color-background))" }}
+      />
 
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-6 px-4 text-center sm:px-6">
         <p className="whitespace-normal text-xs font-medium uppercase tracking-widest text-white/50 sm:whitespace-nowrap sm:text-sm">
           Football · Cricket · F1 · MotoGP · Tennis · Badminton · Basketball
         </p>
 
-        <h1 className={`flex flex-col items-center text-white ${spaceGrotesk.className}`}>
+        <h1 className={`-mt-6 flex flex-col items-center text-white ${spaceGrotesk.className}`}>
           <div className="h-16 w-full max-w-xl sm:h-20 lg:h-24">
             <TechText
               text="GAME ON"

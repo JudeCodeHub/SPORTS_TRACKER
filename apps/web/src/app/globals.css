@@ -27,6 +27,25 @@ body {
   color: var(--color-foreground);
 }
 
+/* Scoped dark theme for the marketing/landing page, matching the hero's
+   near-black palette -- overrides the same token set everything else
+   already reads via bg-background/text-foreground/etc, so no component
+   needs its own dark-mode classes. */
+.marketing-dark {
+  --color-background: hsl(0 0% 6%);
+  --color-foreground: hsl(0 0% 96%);
+  --color-primary: hsl(0 0% 96%);
+  --color-primary-foreground: hsl(0 0% 6%);
+  --color-secondary: hsl(0 0% 14%);
+  --color-secondary-foreground: hsl(0 0% 96%);
+  --color-border: hsl(0 0% 20%);
+  --color-ring: hsl(0 0% 70%);
+  --color-muted: hsl(0 0% 14%);
+  --color-muted-foreground: hsl(0 0% 65%);
+  --color-card: hsl(0 0% 10%);
+  --color-card-foreground: hsl(0 0% 96%);
+}
+
 html {
   scrollbar-width: none;
   -ms-overflow-style: none;

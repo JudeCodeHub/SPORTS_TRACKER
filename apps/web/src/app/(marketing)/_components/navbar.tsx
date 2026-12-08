@@ -26,9 +26,9 @@ export function Navbar() {
     <header
       className="fixed left-1/2 top-5 z-50 flex w-[calc(100%-1.5rem)] max-w-5xl items-center justify-between rounded-full border border-white/[0.08] px-6 py-2"
       style={{
-        backgroundColor: scrolled ? "rgba(10, 10, 10, 0.55)" : "rgba(10, 10, 10, 0.2)",
-        backdropFilter: `blur(${scrolled ? 20 : 16}px)`,
-        WebkitBackdropFilter: `blur(${scrolled ? 20 : 16}px)`,
+        backgroundColor: scrolled ? "rgba(10, 10, 10, 1)" : "rgba(10, 10, 10, 0.2)",
+        backdropFilter: scrolled ? "none" : "blur(16px)",
+        WebkitBackdropFilter: scrolled ? "none" : "blur(16px)",
         boxShadow: "0 8px 32px rgba(0, 0, 0, 0.25)",
         opacity: mounted ? 1 : 0,
         transform: `translateX(-50%) translateY(${mounted ? 0 : -16}px)`,

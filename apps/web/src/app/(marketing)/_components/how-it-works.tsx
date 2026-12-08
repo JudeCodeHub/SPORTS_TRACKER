@@ -1,35 +1,126 @@
-import { ListChecks, Star, Bell, type LucideIcon } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Radio } from "lucide-react";
 
 interface Step {
-  icon: LucideIcon;
+  number: number;
   title: string;
-  description: string;
+  image?: string;
+  imageAlt?: string;
+  mock?: boolean;
+  rows: string[];
 }
 
 const STEPS: Step[] = [
-  { icon: ListChecks, title: "Pick your sports", description: "Start with football, more sports coming soon." },
-  { icon: Star, title: "Choose your teams", description: "Set a favourite club and national team, follow more." },
-  { icon: Bell, title: "Get reminders", description: "We'll let you know before kickoff." },
+  {
+    number: 1,
+    title: "Join LineUp",
+    image: "/how it works/lineup1.png",
+    rows: ["Email & password", "Continue with Google"],
+  },
+  {
+    number: 2,
+    title: "Pick your sports",
+    image: "/how it works/team.png",
+    imageAlt: "",
+    rows: ["Football", "Cricket", "Tennis"],
+  },
+  {
+    number: 3,
+    title: "Choose your teams",
+    image: "/how it works/man-city-team.jpg",
+    imageAlt: "",
+    rows: ["Favourite club", "Favourite national team", "Follow more teams"],
+  },
+  {
+    number: 4,
+    title: "Stay in the loop",
+    image: "/how it works/third.jpg",
+    imageAlt: "",
+    rows: ["Fixtures", "Live scores", "Reminders"],
+  },
 ];
+
+function LoginMock() {
+  return (
+    <div className="flex w-full max-w-52 flex-col gap-2 rounded-xl border border-white/10 bg-neutral-900/90 p-4 shadow-lg">
+      <p className="text-xs font-semibold text-white">Sign in to LineUp</p>
+      <div className="h-7 rounded-md border border-white/10 bg-white/5 px-2 text-[11px] leading-7 text-white/40">
+        Email
+      </div>
+      <div className="h-7 rounded-md border border-white/10 bg-white/5 px-2 text-[11px] leading-7 text-white/40">
+        Password
+      </div>
+      <div className="mt-1 flex h-7 items-center justify-center rounded-md bg-brand text-[11px] font-semibold text-white">
+        Continue
+      </div>
+    </div>
+  );
+}
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <h2 className="text-center text-2xl font-semibold sm:text-3xl">How it works</h2>
+    <section
+      id="how-it-works"
+      className="relative w-full py-16"
+      style={{
+        background:
+          "linear-gradient(to bottom, transparent 0px, var(--color-background) 200px), " +
+          "linear-gradient(to right, #2c1113 0%, var(--color-background) 22%, var(--color-background) 78%, #2c1113 100%)",
+      }}
+    >
+      <div className="mx-auto max-w-8xl px-4 sm:px-6">
+        <h2 className="text-center text-2xl font-semibold sm:text-3xl">How it works</h2>
 
-      <div className="mt-10 grid gap-8 sm:grid-cols-3">
-        {STEPS.map(({ icon: Icon, title, description }, i) => (
-          <div key={title} className="flex flex-col items-center gap-3 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
-              <Icon className="h-6 w-6" />
-            </span>
-            <h3 className="font-semibold">
-              <span className="mr-1.5 text-muted-foreground">{i + 1}.</span>
-              {title}
-            </h3>
-            <p className="text-sm text-muted-foreground">{description}</p>
-          </div>
-        ))}
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((step) => (
+            <div
+              key={step.number}
+              className="group relative flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-sm font-bold text-background">
+                {step.number}
+              </span>
+
+              <h3 className="mt-4 text-xl font-bold leading-tight">{step.title}</h3>
+
+              <div className="relative mt-4 flex h-40 w-full items-center justify-center overflow-hidden rounded-lg bg-white/[0.03]">
+                {step.mock ? (
+                  <div className="scale-95 opacity-0 transition-all duration-500 ease-out group-hover:scale-100 group-hover:opacity-100">
+                    <LoginMock />
+                  </div>
+                ) : (
+                  <Image
+                    src={step.image!}
+                    alt={step.imageAlt ?? ""}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="scale-95 object-cover opacity-0 transition-all duration-500 ease-out group-hover:scale-100 group-hover:opacity-100"
+                  />
+                )}
+              </div>
+
+              <div className="mt-4 border-t border-border">
+                {step.rows.map((row) => (
+                  <div
+                    key={row}
+                    className="flex items-center gap-2 border-b border-border py-2.5 text-sm text-muted-foreground last:border-b-0"
+                  >
+                    <Radio className="h-3 w-3 shrink-0 text-brand" />
+                    {row}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-10 text-center text-sm text-muted-foreground">
+          <Link href="/sign-up" className="inline-flex items-center gap-1.5 hover:text-foreground">
+            Ready to get started? Create your free account in seconds
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </p>
       </div>
     </section>
   );
