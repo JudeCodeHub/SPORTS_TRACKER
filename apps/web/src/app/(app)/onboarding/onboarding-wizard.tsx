@@ -119,7 +119,7 @@ export function OnboardingWizard() {
 
   if (sportsQuery.isLoading || onboardingQuery.isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-muted-foreground">
+      <div className="marketing-dark flex min-h-screen items-center justify-center bg-background text-muted-foreground">
         Loading…
       </div>
     );
@@ -129,27 +129,36 @@ export function OnboardingWizard() {
   const activeSportData = activeSport ? sportsData[activeSport] : undefined;
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-xl flex-col px-4 pt-8 pb-28 sm:px-6">
-      <ProgressBar step={step} totalSteps={TOTAL_STEPS} />
+    <div className="marketing-dark relative min-h-screen overflow-hidden bg-background">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: "radial-gradient(ellipse 700px 420px at 50% 0%, rgba(241,17,30,0.08), transparent 70%)",
+        }}
+      />
 
-      {errorMessage && (
-        <p
-          role="alert"
-          className="mt-4 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
-        >
-          {errorMessage}
-        </p>
-      )}
+      <div className="relative mx-auto flex max-w-xl flex-col px-4 pt-8 pb-28 sm:px-6">
+        <ProgressBar step={step} totalSteps={TOTAL_STEPS} />
 
-      <div className="mt-6 flex-1">
+        {errorMessage && (
+          <p
+            role="alert"
+            className="mt-4 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+          >
+            {errorMessage}
+          </p>
+        )}
+
+        <div className="mt-6 flex-1">
         {step === 1 && (
           <SportsStep
             sports={sportsQuery.data ?? []}
-            selected={sportIds}
-            onToggle={(slug) => {
-              setSportIds((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]));
+            onSelectSport={(slug) => {
+              const nextIds = sportIds.includes(slug) ? sportIds : [...sportIds, slug];
+              setSportIds(nextIds);
+              sportsMutation.mutate(nextIds);
             }}
-            onNext={() => sportsMutation.mutate(sportIds)}
             isSubmitting={sportsMutation.isPending}
           />
         )}
@@ -213,6 +222,7 @@ export function OnboardingWizard() {
             isSubmitting={completeMutation.isPending}
           />
         )}
+        </div>
       </div>
     </div>
   );

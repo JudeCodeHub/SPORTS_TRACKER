@@ -10,7 +10,6 @@ import { installMockApi, uninstallMockApi } from "./mock-fetch";
 
 installMockApi();
 
-const STEPS = [1, 2, 3, 4] as const;
 const SPORT = "football";
 
 export function OnboardingPreview() {
@@ -30,36 +29,13 @@ export function OnboardingPreview() {
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-2xl px-4 pb-24 pt-8">
-        <div className="mb-6 flex items-center justify-between rounded-lg border bg-muted/40 p-3">
-          <span className="text-sm font-medium text-muted-foreground">Onboarding design preview</span>
-          <div className="flex gap-1">
-            {STEPS.map((n) => (
-              <button
-                key={n}
-                type="button"
-                onClick={() => setActiveStep(n)}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                  activeStep === n
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-background text-foreground hover:bg-accent"
-                }`}
-              >
-                Step {n}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {activeStep === 1 && (
           <SportsStep
             sports={MOCK_SPORTS}
-            selected={selectedSports}
-            onToggle={(slug) =>
-              setSelectedSports((prev) =>
-                prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug],
-              )
-            }
-            onNext={() => setActiveStep(2)}
+            onSelectSport={(slug) => {
+              setSelectedSports((prev) => (prev.includes(slug) ? prev : [...prev, slug]));
+              setActiveStep(2);
+            }}
             isSubmitting={false}
           />
         )}

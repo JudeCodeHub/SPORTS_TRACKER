@@ -54,3 +54,25 @@ html {
 html::-webkit-scrollbar {
   display: none;
 }
+
+/* Animated light sweep across text, clipped to the glyphs themselves. */
+.shine-text {
+  background-image: linear-gradient(
+    100deg,
+    hsl(357 89% 51%) 40%,
+    hsl(357 100% 78%) 50%,
+    hsl(357 89% 51%) 60%
+  );
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine-sweep 3.5s ease-in-out infinite;
+}
+
+@keyframes shine-sweep {
+  to {
+    background-position: -120% 0;
+  }
+}
