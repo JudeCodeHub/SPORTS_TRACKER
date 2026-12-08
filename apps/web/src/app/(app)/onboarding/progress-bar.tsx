@@ -1,28 +1,29 @@
+import { cn } from "@/lib/utils";
+
 interface ProgressBarProps {
   step: number;
   totalSteps: number;
 }
 
 export function ProgressBar({ step, totalSteps }: ProgressBarProps) {
-  const percent = Math.min(100, Math.round((step / totalSteps) * 100));
+  const current = Math.min(step, totalSteps);
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center justify-between text-xs text-muted-foreground">
-        <span>
-          Step {Math.min(step, totalSteps)} of {totalSteps}
-        </span>
-        <span>{percent}%</span>
-      </div>
       <div
         role="progressbar"
-        aria-valuenow={percent}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        className="h-2 w-full overflow-hidden rounded-full bg-secondary"
+        aria-valuenow={current}
+        aria-valuemin={1}
+        aria-valuemax={totalSteps}
+        className="flex items-center gap-1.5"
       >
-        <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${percent}%` }} />
+        {Array.from({ length: totalSteps }, (_, i) => i + 1).map((s) => (
+          <div key={s} className={cn("h-1.5 flex-1 rounded-full transition-colors", s <= current ? "bg-brand" : "bg-white/10")} />
+        ))}
       </div>
+      <span className="text-xs text-muted-foreground">
+        Step {current} of {totalSteps}
+      </span>
     </div>
   );
 }
