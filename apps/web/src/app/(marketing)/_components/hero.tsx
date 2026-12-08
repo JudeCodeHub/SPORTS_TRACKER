@@ -1,59 +1,81 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Goal, Clock3, Bell } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { Space_Grotesk } from "next/font/google";
 import { Button } from "@/components/ui/button";
+import TechText from "@/components/tech-text/TechText";
 
-function MatchRow({ a, b, time, live }: { a: string; b: string; time: string; live?: boolean }) {
-  return (
-    <div className="flex items-center justify-between rounded-lg border border-border bg-background px-4 py-3">
-      <div className="flex items-center gap-2 text-sm font-medium">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-secondary">
-          <Goal className="h-3.5 w-3.5 text-foreground" />
-        </span>
-        {a} <span className="text-muted-foreground">vs</span> {b}
-      </div>
-      {live ? (
-        <span className="flex items-center gap-1.5 text-xs font-semibold text-accent">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
-          LIVE
-        </span>
-      ) : (
-        <span className="flex items-center gap-1 text-xs text-muted-foreground">
-          <Clock3 className="h-3 w-3" />
-          {time}
-        </span>
-      )}
-    </div>
-  );
-}
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["600", "700"] });
 
 export function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-10 overflow-x-clip px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:gap-16">
-      <div className="flex flex-col items-start gap-6 text-center lg:text-left">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-          Every match you care about, <span className="text-accent">in one place</span>
-        </h1>
-        <p className="max-w-md text-balance text-muted-foreground sm:text-lg">
-          Follow your favourite teams across every sport and never miss a kickoff, a qualifying
-          session, or a match point again.
-        </p>
-        <Button asChild size="lg">
-          <Link href="/sign-in">Get started</Link>
-        </Button>
-      </div>
+    <section className="relative flex h-dvh w-full items-center justify-center overflow-hidden">
+      <Image src="/hero5.png" alt="" fill priority sizes="100vw" className="object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/55 to-black/70" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 820px 460px at 50% 50%, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 100%)",
+        }}
+      />
 
-      <div className="relative mx-auto w-full max-w-sm">
-        <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-accent/10 blur-2xl" />
-        <div className="space-y-3 rounded-2xl border border-border bg-secondary/40 p-4 shadow-sm">
-          <div className="flex items-center justify-between px-1">
-            <span className="text-sm font-semibold">Today</span>
-            <Bell className="h-4 w-4 text-muted-foreground" />
+      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-6 px-4 text-center sm:px-6">
+        <p className="whitespace-normal text-xs font-medium uppercase tracking-widest text-white/50 sm:whitespace-nowrap sm:text-sm">
+          Football · Cricket · F1 · MotoGP · Tennis · Badminton · Basketball
+        </p>
+
+        <h1 className={`flex flex-col items-center text-white ${spaceGrotesk.className}`}>
+          <div className="h-16 w-full max-w-xl sm:h-20 lg:h-24">
+            <TechText
+              text="GAME ON"
+              fontWeight={700}
+              fontSize={160}
+              align="center"
+              color="#ffffff"
+              accentColor="#f1111e"
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={15}
+              intro="type"
+              introDuration={1.2}
+              clickKick
+              guides={false}
+              style={{}}
+            />
           </div>
-          <MatchRow a="Team A" b="Team B" time="20:00" live />
-          <MatchRow a="Team C" b="Team D" time="21:00" />
-          <MatchRow a="Team E" b="Team F" time="18:30" />
+          <span className="-mt-2 text-balance text-3xl font-medium tracking-tight sm:text-4xl lg:text-6xl">
+           Never miss a moment
+          </span>
+        </h1>
+
+        <div className="mt-2 flex flex-col items-center gap-4 min-[480px]:flex-row">
+          <Button
+            asChild
+            size="lg"
+            className="rounded-full bg-brand px-8 font-bold uppercase tracking-wide text-brand-foreground hover:bg-brand/90"
+          >
+            <Link href="/sign-up">Get started</Link>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="rounded-full border-white bg-transparent px-8 font-bold uppercase tracking-wide text-white hover:bg-white/10"
+          >
+            <a href="#how-it-works">How it works</a>
+          </Button>
         </div>
       </div>
+
+      <a
+        href="#how-it-works"
+        aria-label="Scroll to How it works"
+        className="absolute inset-x-0 bottom-8 z-10 mx-auto flex w-fit animate-bounce items-center justify-center text-white/60 transition-colors hover:text-white"
+      >
+        <ChevronDown className="h-7 w-7" />
+      </a>
     </section>
   );
 }

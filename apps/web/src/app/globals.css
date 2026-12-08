@@ -18,9 +18,20 @@
   --color-card-foreground: hsl(222 47% 11%);
   --color-accent: hsl(152 69% 40%);
   --color-accent-foreground: hsl(0 0% 100%);
+  --color-brand: hsl(357 89% 51%);
+  --color-brand-foreground: hsl(0 0% 100%);
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
+}
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }

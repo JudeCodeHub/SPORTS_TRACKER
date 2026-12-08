@@ -14,7 +14,7 @@ const STEPS: Step[] = [
 
 export function HowItWorks() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section id="how-it-works" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <h2 className="text-center text-2xl font-semibold sm:text-3xl">How it works</h2>
 
       <div className="mt-10 grid gap-8 sm:grid-cols-3">
