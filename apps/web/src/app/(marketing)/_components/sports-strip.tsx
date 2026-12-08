@@ -1,4 +1,5 @@
 import AccordionGallery from "@/components/accordion-gallery/AccordionGallery";
+import { spaceGrotesk } from "@/lib/fonts";
 
 const ITEMS: { image: string; label: string; link: string }[] = [
   { image: "/landing-page-2/messi.jpg", label: "Football", link: "" },
@@ -13,14 +14,16 @@ const ITEMS: { image: string; label: string; link: string }[] = [
 export function SportsStrip() {
   return (
     <section
-      className="relative z-20 mt-4 w-full overflow-hidden pb-16 pt-6"
+      className="relative z-20 w-full overflow-hidden pb-10 pt-8"
       style={{
         background:
           "linear-gradient(to bottom, var(--color-background) 0px, var(--color-background) 40px, transparent 220px), " +
           "linear-gradient(to right, #2c1113 0%, var(--color-background) 22%, var(--color-background) 78%, #2c1113 100%)",
       }}
     >
-      <h2 className="text-center text-2xl font-semibold sm:text-3xl">Built for every sport</h2>
+      <h2 className={`text-center text-2xl font-bold sm:text-3xl ${spaceGrotesk.className}`}>
+        Built for every sport
+      </h2>
 
       <div className="mt-10 w-full px-4 sm:px-6">
         <AccordionGallery

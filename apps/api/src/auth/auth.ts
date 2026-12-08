@@ -104,7 +104,23 @@ export async function createAuth(options: CreateAuthOptions) {
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
         if (ctx.path === "/email-otp/send-verification-otp" && ctx.body?.type === "sign-in") {
-          enforceEmailSendRateLimit(ctx.body.email);
+          const email = (ctx.body.email as string).toLowerCase();
+
+          // The email-OTP flow is shared by both the sign-in and sign-up pages (it's the
+          // same "type: sign-in" OTP purpose either way); the client tells us which page it
+          // came from via `intent` so sign-in can reject unregistered emails instead of
+          // silently registering a new account for them.
+          if (ctx.body.intent === "sign-in") {
+            const user = await ctx.context.internalAdapter.findUserByEmail(email);
+            if (!user) {
+              throw new APIError("BAD_REQUEST", {
+                code: "NO_ACCOUNT_FOUND",
+                message: "No account found with that email. Try creating one instead.",
+              });
+            }
+          }
+
+          enforceEmailSendRateLimit(email);
         }
       }),
     },

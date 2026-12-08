@@ -36,6 +36,13 @@ export class MailService {
 
     if (error) {
       this.logger.error(`Failed to send sign-in code email: ${error.message}`);
+      if (!this.isProduction) {
+        // better-auth swallows this error (runInBackgroundOrAwait), so the client never
+        // learns delivery failed. Surface the code here so dev/testing isn't blocked by it
+        // (e.g. Resend's test mode only delivers to the account owner's own address).
+        this.logger.log(`[dev] sign-in code for ${email}: ${code}`);
+        return;
+      }
       throw new Error("We couldn't send the email. Try again.");
     }
   }
