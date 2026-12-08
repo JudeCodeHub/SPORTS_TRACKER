@@ -24,7 +24,7 @@ export function Navbar() {
 
   return (
     <header
-      className="fixed left-1/2 top-5 z-50 flex w-[calc(100%-1.5rem)] max-w-5xl items-center justify-between rounded-full border border-white/[0.08] px-6 py-2"
+      className="fixed left-1/2 top-5 z-50 flex h-16 w-[calc(100%-1.5rem)] max-w-5xl items-center justify-between rounded-full border border-white/[0.08] px-6"
       style={{
         backgroundColor: scrolled ? "rgba(10, 10, 10, 1)" : "rgba(10, 10, 10, 0.2)",
         backdropFilter: scrolled ? "none" : "blur(16px)",
@@ -36,9 +36,9 @@ export function Navbar() {
           "background-color 0.3s ease, backdrop-filter 0.3s ease, opacity 0.45s ease-out 0.1s, transform 0.45s ease-out 0.1s",
       }}
     >
-      <Link href="/" className="flex items-center gap-2 text-white">
-        <Image src="/logo.svg" alt="" width={705} height={591} priority className="h-11 w-auto" />
-        <span className="text-base font-semibold">LineUp</span>
+      <Link href="/" className="flex items-center gap-1 -ml-2 text-white">
+        <Image src="/logo1.svg" alt="" width={705} height={591} priority className="h-14 w-auto" />
+        <span className="text-base font-semibold -ml-3">LineUp</span>
       </Link>
 
       <Link

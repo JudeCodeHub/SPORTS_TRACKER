@@ -3,7 +3,6 @@ import { Navbar } from "./_components/navbar";
 import { Hero } from "./_components/hero";
 import { SportsStrip } from "./_components/sports-strip";
 import { HowItWorks } from "./_components/how-it-works";
-import { FinalCta } from "./_components/final-cta";
 import { Footer } from "./_components/footer";
 
 export const metadata: Metadata = {
@@ -25,7 +24,6 @@ export default function LandingPage() {
         <Hero />
         <SportsStrip />
         <HowItWorks />
-        <FinalCta />
       </main>
       <Footer />
     </>

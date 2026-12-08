@@ -1,11 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import { Space_Grotesk } from "next/font/google";
 import { Button } from "@/components/ui/button";
 import TechText from "@/components/tech-text/TechText";
-
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["600", "700"] });
+import { spaceGrotesk } from "@/lib/fonts";
 
 export function Hero() {
   return (

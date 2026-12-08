@@ -1,6 +1,10 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Radio } from "lucide-react";
+import { spaceGrotesk } from "@/lib/fonts";
 
 interface Step {
   number: number;
@@ -41,6 +45,8 @@ const STEPS: Step[] = [
   },
 ];
 
+const AUTO_INTERVAL = 2200;
+
 function LoginMock() {
   return (
     <div className="flex w-full max-w-52 flex-col gap-2 rounded-xl border border-white/10 bg-neutral-900/90 p-4 shadow-lg">
@@ -59,10 +65,21 @@ function LoginMock() {
 }
 
 export function HowItWorks() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return undefined;
+    const id = setInterval(() => {
+      setActive((prev) => (prev + 1) % STEPS.length);
+    }, AUTO_INTERVAL);
+    return () => clearInterval(id);
+  }, [paused]);
+
   return (
     <section
       id="how-it-works"
-      className="relative w-full py-16"
+      className="relative w-full pb-28 pt-10"
       style={{
         background:
           "linear-gradient(to bottom, transparent 0px, var(--color-background) 200px), " +
@@ -70,13 +87,20 @@ export function HowItWorks() {
       }}
     >
       <div className="mx-auto max-w-8xl px-4 sm:px-6">
-        <h2 className="text-center text-2xl font-semibold sm:text-3xl">How it works</h2>
+        <h2 className={`text-center text-2xl font-bold sm:text-3xl ${spaceGrotesk.className}`}>How it works</h2>
 
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((step) => (
+        <div
+          className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+          onMouseLeave={() => setPaused(false)}
+        >
+          {STEPS.map((step, i) => (
             <div
               key={step.number}
-              className="group relative flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5"
+              onMouseEnter={() => {
+                setActive(i);
+                setPaused(true);
+              }}
+              className="relative flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-sm font-bold text-background">
                 {step.number}
@@ -86,7 +110,11 @@ export function HowItWorks() {
 
               <div className="relative mt-4 flex h-40 w-full items-center justify-center overflow-hidden rounded-lg bg-white/[0.03]">
                 {step.mock ? (
-                  <div className="scale-95 opacity-0 transition-all duration-500 ease-out group-hover:scale-100 group-hover:opacity-100">
+                  <div
+                    className={`transition-all duration-500 ease-out ${
+                      active === i ? "scale-100 opacity-100" : "scale-95 opacity-0"
+                    }`}
+                  >
                     <LoginMock />
                   </div>
                 ) : (
@@ -95,7 +123,9 @@ export function HowItWorks() {
                     alt={step.imageAlt ?? ""}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="scale-95 object-cover opacity-0 transition-all duration-500 ease-out group-hover:scale-100 group-hover:opacity-100"
+                    className={`object-cover transition-all duration-500 ease-out ${
+                      active === i ? "scale-100 opacity-100" : "scale-95 opacity-0"
+                    }`}
                   />
                 )}
               </div>
