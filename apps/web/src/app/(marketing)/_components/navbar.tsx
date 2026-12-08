@@ -1,17 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Trophy } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setMounted(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 8);
+      setScrolled(window.scrollY > 80);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -20,23 +24,29 @@ export function Navbar() {
 
   return (
     <header
-      className={cn(
-        "sticky top-0 z-50 w-full border-b transition-colors",
-        scrolled ? "border-border bg-background/80 backdrop-blur-sm" : "border-transparent bg-transparent",
-      )}
+      className="fixed left-1/2 top-5 z-50 flex w-[calc(100%-1.5rem)] max-w-5xl items-center justify-between rounded-full border border-white/[0.08] px-6 py-2"
+      style={{
+        backgroundColor: scrolled ? "rgba(10, 10, 10, 0.55)" : "rgba(10, 10, 10, 0.2)",
+        backdropFilter: `blur(${scrolled ? 20 : 16}px)`,
+        WebkitBackdropFilter: `blur(${scrolled ? 20 : 16}px)`,
+        boxShadow: "0 8px 32px rgba(0, 0, 0, 0.25)",
+        opacity: mounted ? 1 : 0,
+        transform: `translateX(-50%) translateY(${mounted ? 0 : -16}px)`,
+        transition:
+          "background-color 0.3s ease, backdrop-filter 0.3s ease, opacity 0.45s ease-out 0.1s, transform 0.45s ease-out 0.1s",
+      }}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground">
-            <Trophy className="h-4 w-4" />
-          </span>
-          <span>SportsTracker</span>
-        </Link>
+      <Link href="/" className="flex items-center gap-2 text-white">
+        <Image src="/logo.svg" alt="" width={705} height={591} priority className="h-11 w-auto" />
+        <span className="text-base font-semibold">LineUp</span>
+      </Link>
 
-        <Button asChild variant="outline" size="sm">
-          <Link href="/sign-in">Log in</Link>
-        </Button>
-      </div>
+      <Link
+        href="/sign-in"
+        className="rounded-full bg-brand px-4 py-1.5 text-sm font-bold text-brand-foreground transition-colors hover:bg-brand/90"
+      >
+        Log in
+      </Link>
     </header>
   );
 }

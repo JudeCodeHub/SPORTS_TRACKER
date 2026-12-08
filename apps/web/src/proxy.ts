@@ -5,7 +5,7 @@ const API_URL = process.env.API_URL ?? "http://localhost:4000";
 const PROTECTED_ROUTES = new Set(["/onboarding", "/dashboard"]);
 
 export const config = {
-  matcher: ["/", "/sign-in", "/onboarding", "/dashboard"],
+  matcher: ["/", "/sign-in", "/sign-up", "/onboarding", "/dashboard"],
 };
 
 interface SessionResponse {
@@ -63,6 +63,7 @@ export default async function proxy(request: NextRequest) {
   switch (pathname) {
     case "/":
     case "/sign-in":
+    case "/sign-up":
       if (!signedIn) return NextResponse.next();
       return redirect(onboarded ? "/dashboard" : "/onboarding");
     case "/onboarding":

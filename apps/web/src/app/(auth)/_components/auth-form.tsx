@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { authClient } from "@/lib/auth-client";
@@ -13,9 +14,6 @@ const ERROR_MESSAGES: Record<string, string> = {
   TOO_MANY_ATTEMPTS: "Too many tries. Send a new code.",
   RATE_LIMITED: "Too many codes sent. Try again in a few minutes.",
   RESEND_COOLDOWN: "Too many codes sent. Try again in a few minutes.",
-  // better-auth sends the OTP email as a best-effort background task and never
-  // surfaces a send failure back to this endpoint's response, so this message
-  // is defined for completeness but cannot currently be triggered from here.
   EMAIL_FAILED: "We couldn't send the email. Try again.",
 };
 
@@ -27,9 +25,29 @@ function messageFor(code: string | undefined): string {
 }
 
 type Phase = "email" | "otp";
+type Mode = "sign-in" | "sign-up";
 
-export function SignInForm() {
+const COPY: Record<Mode, { heading: string; googleLabel: string; switchText: string; switchLabel: string; switchHref: string }> = {
+  "sign-in": {
+    heading: "Sign in",
+    googleLabel: "Continue with Google",
+    switchText: "New here?",
+    switchLabel: "Create an account",
+    switchHref: "/sign-up",
+  },
+  "sign-up": {
+    heading: "Create your account",
+    googleLabel: "Sign up with Google",
+    switchText: "Already have an account?",
+    switchLabel: "Sign in",
+    switchHref: "/sign-in",
+  },
+};
+
+export function AuthForm({ mode }: { mode: Mode }) {
+  const copy = COPY[mode];
   const [phase, setPhase] = useState<Phase>("email");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -98,7 +116,11 @@ export function SignInForm() {
   async function verifyCode(code: string) {
     setError(null);
     setVerifying(true);
-    const { error: verifyError } = await authClient.signIn.emailOtp({ email, otp: code });
+    const { error: verifyError } = await authClient.signIn.emailOtp({
+      email,
+      otp: code,
+      ...(mode === "sign-up" && name.trim() ? { name: name.trim() } : {}),
+    });
     setVerifying(false);
 
     if (verifyError) {
@@ -122,19 +144,19 @@ export function SignInForm() {
     await authClient.signIn.social({
       provider: "google",
       callbackURL: "/",
-      errorCallbackURL: "/sign-in",
+      errorCallbackURL: `/${mode}`,
     });
   }
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm space-y-6">
-        <h1 className="text-center text-2xl font-semibold">Sign in</h1>
+        <h1 className="text-center text-2xl font-semibold">{copy.heading}</h1>
 
         {phase === "email" && (
           <>
             <Button type="button" variant="outline" className="w-full" onClick={handleGoogle}>
-              Continue with Google
+              {copy.googleLabel}
             </Button>
 
             <div className="flex items-center gap-3 text-sm text-muted-foreground">
@@ -144,6 +166,24 @@ export function SignInForm() {
             </div>
 
             <form onSubmit={handleEmailSubmit} className="space-y-3">
+              {mode === "sign-up" && (
+                <div className="space-y-1">
+                  <label htmlFor="name" className="text-sm font-medium">
+                    Name
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="h-10 w-full rounded-md border border-border px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  />
+                </div>
+              )}
+
               <div className="space-y-1">
                 <label htmlFor="email" className="text-sm font-medium">
                   Email
@@ -170,6 +210,13 @@ export function SignInForm() {
                 {sendingEmail ? "Sending…" : "Send code"}
               </Button>
             </form>
+
+            <p className="text-center text-sm text-muted-foreground">
+              {copy.switchText}{" "}
+              <Link href={copy.switchHref} className="text-primary underline-offset-4 hover:underline">
+                {copy.switchLabel}
+              </Link>
+            </p>
           </>
         )}
 
@@ -181,7 +228,7 @@ export function SignInForm() {
 
             <div className="flex justify-center">
               <label htmlFor="otp-input" className="sr-only">
-                6-digit sign-in code
+                6-digit {mode === "sign-up" ? "sign-up" : "sign-in"} code
               </label>
               <InputOTP
                 id="otp-input"

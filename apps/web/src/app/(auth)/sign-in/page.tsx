@@ -1,5 +1,5 @@
-import { SignInForm } from "./sign-in-form";
+import { AuthForm } from "../_components/auth-form";
 
 export default function SignInPage() {
-  return <SignInForm />;
+  return <AuthForm mode="sign-in" />;
 }
