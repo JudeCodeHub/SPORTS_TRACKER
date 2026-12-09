@@ -109,7 +109,9 @@ export const accountRelations = relations(account, ({ one }) => ({
 
 // --- App tables ---
 
-export const teamKindEnum = pgEnum("team_kind", ["club", "national"]);
+// "driver"/"constructor"/"player" are reserved for future competitor/player
+// favourite entities (F1/MotoGP, tennis/badminton); no table stores them yet.
+export const teamKindEnum = pgEnum("team_kind", ["club", "national", "driver", "constructor", "player"]);
 export const providerEnum = pgEnum("provider", ["football-data", "static", "api-football"]);
 
 export const sport = pgTable("sport", {
