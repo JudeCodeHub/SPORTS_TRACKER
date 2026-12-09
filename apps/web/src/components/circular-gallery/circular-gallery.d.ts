@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 export interface CircularGalleryItem {
   image: string;
@@ -32,6 +32,7 @@ export interface CircularGalleryProps {
   onItemClick?: (item: CircularGalleryItem, index: number) => void;
   onActiveChange?: (index: number) => void;
   onOpenChange?: (open: boolean) => void;
+  overlay?: ReactNode;
   dpr?: number;
   className?: string;
   style?: React.CSSProperties;

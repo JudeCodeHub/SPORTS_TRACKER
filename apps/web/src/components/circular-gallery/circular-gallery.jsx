@@ -17,6 +17,7 @@ const CLASSES = {
   caption: 'circular-gallery-caption',
   captionText: 'circular-gallery-caption-text',
   close: 'circular-gallery-close',
+  overlay: 'circular-gallery-overlay',
   hidden: 'circular-gallery-hidden'
 };
 const STEPS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
@@ -249,6 +250,7 @@ const CircularGallery = ({
   onItemClick,
   onActiveChange,
   onOpenChange,
+  overlay,
   dpr,
   className = '',
   style,
@@ -258,6 +260,7 @@ const CircularGallery = ({
   const canvasRef = useRef(null);
   const labelsRef = useRef(null);
   const captionRef = useRef(null);
+  const overlayRef = useRef(null);
   const closeRef = useRef(null);
   const buttonsRef = useRef([]);
   const engineRef = useRef(null);
@@ -287,6 +290,7 @@ const CircularGallery = ({
     onItemClick,
     onActiveChange,
     onOpenChange,
+    overlay,
     dpr
   };
   const settingsRef = useRef(settings);
@@ -310,6 +314,7 @@ const CircularGallery = ({
     const canvas = canvasRef.current;
     const labelLayer = labelsRef.current;
     const caption = captionRef.current;
+    const overlayEl = overlayRef.current;
     const closeButton = closeRef.current;
     const gl = canvas?.getContext('webgl2', {
       alpha: true,
@@ -318,10 +323,14 @@ const CircularGallery = ({
       depth: false,
       stencil: false
     });
-    if (!container || !canvas || !labelLayer || !caption || !closeButton || !gl) return undefined;
+    if (!container || !canvas || !labelLayer || !caption || !overlayEl || !closeButton || !gl) {
+      return undefined;
+    }
 
     const program = link(gl);
-    if (!program) return undefined;
+    if (!program) {
+      return undefined;
+    }
     const u = program.uniforms;
 
     const vertices = [];
@@ -491,8 +500,10 @@ const CircularGallery = ({
       const baseLabel = h * 0.072 * fontScale(fontRef.current);
       const openFrame = item => {
         const aspect = textureFor(item.image).aspect || w / h;
-        const titleSpace = item.text && s.showTitles ? captionSize() * 2.4 : 0;
-        const captionSpace = titleSpace + (item.description ? 52 : 0);
+        // When an `overlay` is supplied, its content renders on top of the photo itself,
+        // so the open frame doesn't need to reserve space below the image for it.
+        const titleSpace = !s.overlay && item.text && s.showTitles ? captionSize() * 2.4 : 0;
+        const captionSpace = s.overlay ? 0 : titleSpace + (item.description ? 52 : 0);
         const width = Math.min(view.width - margin * 2, (view.height - margin * 2 - captionSpace) * aspect);
         return { width, height: width / aspect, y: captionSpace / 2, titleSpace };
       };
@@ -531,7 +542,7 @@ const CircularGallery = ({
           dim: state.open * (1 - focus) * 0.4,
           gray: s.grayscale ? 1 - Math.max(hover, focus, slot === state.active ? state.ring : 0) : 0,
           focus,
-          labelAlpha: mix(1 - state.open, 1, focus),
+          labelAlpha: 1 - state.open,
           labelSize: mix(baseLabel, captionSize(), focus),
           frame
         };
@@ -657,6 +668,17 @@ const CircularGallery = ({
       const closeTop = view.height / 2 - (metrics.openY + metrics.openH / 2);
       const closeRight = view.width / 2 + metrics.openW / 2;
       closeButton.style.transform = `translate(${closeRight}px, ${closeTop}px) translate(-50%, -50%)`;
+
+      if (s.overlay) {
+        const overlayLeft = view.width / 2 - metrics.openW / 2;
+        const overlayTop = view.height / 2 - (metrics.openY + metrics.openH / 2);
+        const overlayOpacity = ease(clamp((state.open - 0.5) / 0.5, 0, 1));
+        overlayEl.style.transform = `translate(${overlayLeft}px, ${overlayTop}px)`;
+        overlayEl.style.width = `${metrics.openW}px`;
+        overlayEl.style.height = `${metrics.openH}px`;
+        overlayEl.style.opacity = String(overlayOpacity);
+        overlayEl.style.pointerEvents = state.open > 0.6 ? 'auto' : 'none';
+      }
     };
 
     const nearest = () => Math.round(state.target / Math.max(state.spacing, 1));
@@ -1081,7 +1103,10 @@ const CircularGallery = ({
       <canvas ref={canvasRef} className={CLASSES.canvas} aria-hidden="true" />
       <div ref={labelsRef} className={CLASSES.labels} aria-hidden="true" />
       <div ref={captionRef} className={CLASSES.caption} aria-hidden={!open}>
-        {current?.description && <p className={CLASSES.captionText}>{current.description}</p>}
+        {!overlay && current?.description && <p className={CLASSES.captionText}>{current.description}</p>}
+      </div>
+      <div ref={overlayRef} className={CLASSES.overlay} aria-hidden={!open}>
+        {overlay}
       </div>
       <button
         ref={closeRef}

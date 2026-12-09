@@ -15,7 +15,10 @@ export const sportSlugSchema = z.enum([
 
 export type SportSlug = z.infer<typeof sportSlugSchema>;
 
-export const teamKindSchema = z.enum(["club", "national"]);
+// "driver"/"constructor"/"player" aren't teams, but share this column/union so a
+// future generalized favourite-entity table can discriminate on the same kind
+// values as club/national -- see apps/api/src/db/schema.ts's teamKindEnum.
+export const teamKindSchema = z.enum(["club", "national", "driver", "constructor", "player"]);
 export type TeamKind = z.infer<typeof teamKindSchema>;
 
 export const sportsSelectionSchema = z.object({

@@ -1,5 +1,5 @@
-import { DashboardContent } from "./dashboard-content";
+import { DashboardShell } from "./dashboard-shell";
 
 export default function DashboardPage() {
-  return <DashboardContent />;
+  return <DashboardShell />;
 }
